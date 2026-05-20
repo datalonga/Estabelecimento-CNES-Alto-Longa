@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Acesso à Saúde</title>
+    
+    <!-- Importando fonte moderna do Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Importando biblioteca de ícones (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- Variáveis de Design --- */
+        :root {
+            --primary-color: #0066CC; 
+            --primary-dark: #004C99;
+            --primary-light: #E6F0FA;
+            --accent-color: #00C853; 
+            --text-main: #1F2937;
+            --text-secondary: #6B7280;
+            --bg-body: #F9FAFB;
+            --bg-card: #FFFFFF;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- Reset e Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Cabeçalho --- */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid #E5E7EB;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .brand-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+        }
+
+        .brand-title p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* --- Área Principal --- */
+        main {
+            flex: 1;
+            padding: 3rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .section-spacer {
+            margin-top: 3rem;
+        }
+
+        /* --- Grid de Botões/Links --- */
+        .usf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- Estilo do Card do Botão --- */
+        .usf-card {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid transparent;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .usf-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .usf-card:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .usf-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary-color);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .usf-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Ícone do Card */
+        .card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 10px;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .usf-card:hover .card-icon {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Conteúdo do Texto */
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap; /* Para quebrar linha se necessário */
+        }
+
+        /* Botão de Copiar Discreto */
+        .copy-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 2px;
+            color: #9CA3AF; /* Cinza claro */
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            margin-left: 4px;
+        }
+
+        .copy-btn:hover {
+            color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Ícone de seta principal */
+        .arrow-icon {
+            color: #D1D5DB;
+            font-size: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .usf-card:hover .arrow-icon {
+            color: var(--primary-color);
+            transform: translateX(4px);
+        }
+
+        /* Cores específicas para categorias */
+        .cat-hospital .usf-card::before { background-color: #DC2626; } 
+        .cat-hospital .usf-card:hover .card-icon { background-color: #DC2626; color: white; }
+        
+        .cat-urgencia .usf-card::before { background-color: #EA580C; } 
+        .cat-urgencia .usf-card:hover .card-icon { background-color: #EA580C; color: white; }
+
+        .cat-admin .usf-card::before { background-color: #7C3AED; } 
+        .cat-admin .usf-card:hover .card-icon { background-color: #7C3AED; color: white; }
+
+        /* --- Notificação Flutuante (Toast) --- */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: #333;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideIn 0.3s ease-out forwards, fadeOut 0.5s ease-in 2.5s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+
+        /* --- Rodapé --- */
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid #E5E7EB;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-credits {
+            font-size: 0.8rem;
+            color: #9CA3AF;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .section-header h2 { font-size: 1.25rem; }
+            .usf-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho Principal -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <i class="ph ph-heartbeat logo-icon"></i>
+                <div class="brand-title">
+                    <h1>Rede de Saúde Municipal</h1>
+                    <p>Acesso Rápido ao CNES</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <div class="container">
+
+            <!-- CATEGORIA 1: POSTOS DE SAÚDE (USF) -->
+            <section class="section-spacer">
+                <div class="section-header">
+                    <i class="ph ph-house-line section-icon"></i>
+                    <h2>Unidades de Saúde da Família (USF)</h2>
+                </div>
+
+                <div class="usf-grid">
+                    <!-- Item 1 -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200302365650" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-house-medical"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">USF SÃO NICOLAU</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 2365650</span>
+                                <button class="copy-btn" onclick="copyToClipboard('2365650', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+
+                    <!-- Item 2 -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200302365634" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-house-medical"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">USF MARTINHO VIEIRA GOMES</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 2365634</span>
+                                <button class="copy-btn" onclick="copyToClipboard('2365634', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+
+                    <!-- Item 3 -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200302365642" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-house-medical"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">USF CONSUELO SOARES IBIAPINA</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 2365642</span>
+                                <button class="copy-btn" onclick="copyToClipboard('2365642', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+
+                    <!-- Item 4 -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200306035531" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-house-medical"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">USF CHICO ANTÔNIO</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 6035531</span>
+                                <button class="copy-btn" onclick="copyToClipboard('6035531', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+
+                    <!-- Item 5 -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200307594100" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-house-medical"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">USF CATARINA</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 7594100</span>
+                                <button class="copy-btn" onclick="copyToClipboard('7594100', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+
+                    <!-- Item 6 -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200305065410" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-house-medical"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">USF BURITI SO</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 5065410</span>
+                                <button class="copy-btn" onclick="copyToClipboard('5065410', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+
+                    <!-- Item 7 -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200302365669" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-house-medical"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">USF ANTÔNIO FERREIRA PACÍFICO</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 2365669</span>
+                                <button class="copy-btn" onclick="copyToClipboard('2365669', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- CATEGORIA 2: HOSPITAIS -->
+            <section class="section-spacer cat-hospital">
+                <div class="section-header">
+                    <i class="ph ph-hospital section-icon" style="color: #DC2626;"></i>
+                    <h2 style="color: #DC2626;">Hospitais</h2>
+                </div>
+
+                <div class="usf-grid">
+                    <!-- Hospital -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200302766663" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-hospital"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">HOSPITAL JOSÉ V GOMES</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 2766663</span>
+                                <button class="copy-btn" onclick="copyToClipboard('2766663', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- CATEGORIA 3: URGÊNCIA E EMERGÊNCIA -->
+            <section class="section-spacer cat-urgencia">
+                <div class="section-header">
+                    <i class="ph ph-ambulance section-icon" style="color: #EA580C;"></i>
+                    <h2 style="color: #EA580C;">Urgência e Emergência</h2>
+                </div>
+
+                <div class="usf-grid">
+                    <!-- SAMU -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200305802563" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-ambulance"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">SAMU 192 ALTO LONGA</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 5802563</span>
+                                <button class="copy-btn" onclick="copyToClipboard('5802563', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- CATEGORIA 4: ADMINISTRAÇÃO -->
+            <section class="section-spacer cat-admin">
+                <div class="section-header">
+                    <i class="ph ph-buildings section-icon" style="color: #7C3AED;"></i>
+                    <h2 style="color: #7C3AED;">Gestão e Administração</h2>
+                </div>
+
+                <div class="usf-grid">
+                    <!-- Secretaria -->
+                    <a href="https://cnes.datasus.gov.br/pages/estabelecimentos/ficha/index.jsp?coUnidade=2200309142347" target="_blank" rel="noopener noreferrer" class="usf-card">
+                        <div class="card-icon"><i class="ph ph-buildings"></i></div>
+                        <div class="card-content">
+                            <span class="card-title">SECRETARIA DE SAÚDE</span>
+                            <div class="card-meta">
+                                <span><i class="ph ph-identification-card"></i> CNES: 9142347</span>
+                                <button class="copy-btn" onclick="copyToClipboard('9142347', event)" title="Copiar CNES">
+                                    <i class="ph ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph ph-arrow-right arrow-icon"></i>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="ph ph-first-aid"></i>
+            </div>
+            <p class="footer-text">
+                Dados oficiais fornecidos pelo Cadastro Nacional de Estabelecimentos de Saúde (CNES) - Ministério da Saúde.
+            </p>
+            <div class="footer-credits">
+                &copy; 2023 Gestão de Saúde. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Container para mensagens de notificação -->
+    <div id="toast-container"></div>
+
+    <script>
+        // Função para copiar texto para a área de transferência
+        function copyToClipboard(text, event) {
+            // Evita que o clique no botão dispare o clique no link pai (<a>)
+            event.preventDefault();
+            event.stopPropagation();
+
+            // Usa a API moderna de clipboard
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`CNES ${text} copiado!`);
+                }).catch(err => {
+                    console.error('Erro ao copiar: ', err);
+                    // Fallback para navegadores antigos ou contexto não seguro
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                // Fallback
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+
+        // Método alternativo de cópia
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            
+            // Evita scroll na tela
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast(`CNES ${text} copiado!`);
+                } else {
+                    showToast('Não foi possível copiar.');
+                }
+            } catch (err) {
+                console.error('Fallback: Oops, não foi possível copiar', err);
+                showToast('Erro ao copiar.');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // Função para mostrar notificação (Toast)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            // Ícone de check dentro do toast
+            toast.innerHTML = `<i class="ph ph-check-circle" style="color: #4ade80; font-size: 1.2rem;"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+
+            // Remove o elemento do DOM após a animação (3s total)
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
